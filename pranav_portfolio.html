@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranav Subramaniyam - ESG Data Science Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Figtree:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:  #0c1f35;
+  --navy2: #152c45;
+  --navy3: #1e3a57;
+  --cream: #f5f0e8;
+  --cream2:#ede7d9;
+  --gold:  #b8965a;
+  --gold2: #d4ae78;
+  --sage:  #4a7c6b;
+  --sage2: #5a9481;
+  --text:  #1a2e42;
+  --muted: #6b7f90;
+  --white: #ffffff;
+  --border:rgba(184,150,90,0.2);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Figtree',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--cream2);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(12,31,53,0.97);
+  backdrop-filter:blur(12px);border-bottom:1px solid rgba(184,150,90,0.15);
+  padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;
+  color:var(--cream);letter-spacing:0.02em;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{color:rgba(245,240,232,0.6);font-size:13px;font-weight:500;text-decoration:none;
+  letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold2);}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;
+  position:relative;overflow:hidden;padding:80px 48px 60px;}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 70% 50%,rgba(74,124,107,0.12) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%,rgba(184,150,90,0.08) 0%,transparent 60%);}
+.hero-grid-lines{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(184,150,90,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(184,150,90,0.04) 1px,transparent 1px);
+  background-size:80px 80px;}
+.hero-content{position:relative;z-index:2;max-width:760px;}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);
+  letter-spacing:0.18em;text-transform:uppercase;margin-bottom:28px;
+  display:flex;align-items:center;gap:12px;}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold);}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,7vw,88px);
+  font-weight:300;line-height:1.05;color:var(--cream);letter-spacing:-0.01em;margin-bottom:8px;}
+.hero h1 em{font-style:italic;color:var(--gold2);}
+.hero-credentials{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 32px;}
+.cred{font-family:'DM Mono',monospace;font-size:10px;color:rgba(245,240,232,0.5);
+  border:1px solid rgba(184,150,90,0.25);border-radius:2px;padding:4px 10px;letter-spacing:0.08em;}
+.hero-pitch{font-size:17px;font-weight:300;line-height:1.75;color:rgba(245,240,232,0.75);
+  max-width:620px;margin-bottom:40px;}
+.hero-pitch strong{color:var(--gold2);font-weight:500;}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap;
+  padding-top:36px;border-top:1px solid rgba(184,150,90,0.15);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;
+  color:var(--gold2);line-height:1;}
+.stat-label{font-size:12px;color:rgba(245,240,232,0.45);margin-top:4px;letter-spacing:0.04em;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+.btn-primary{background:var(--gold);color:var(--navy);padding:13px 28px;font-size:13px;
+  font-weight:600;text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;
+  border-radius:2px;transition:background 0.2s,transform 0.15s;display:inline-block;}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-secondary{border:1px solid rgba(184,150,90,0.4);color:var(--cream);padding:13px 28px;
+  font-size:13px;font-weight:400;text-decoration:none;letter-spacing:0.06em;
+  text-transform:uppercase;border-radius:2px;transition:border-color 0.2s,color 0.2s;display:inline-block;}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold2);}
+
+/* SECTIONS */
+section{padding:100px 48px;}
+.section-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);
+  letter-spacing:0.18em;text-transform:uppercase;margin-bottom:16px;
+  display:flex;align-items:center;gap:12px;}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold);}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,52px);
+  font-weight:300;line-height:1.1;color:var(--navy);margin-bottom:60px;letter-spacing:-0.01em;}
+.section-title em{font-style:italic;color:var(--sage);}
+
+/* IMPACT BAR */
+.impact-bar{background:var(--navy);padding:48px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;}
+.impact-item{padding:32px 40px;border-right:1px solid rgba(184,150,90,0.1);text-align:center;}
+.impact-item:last-child{border-right:none;}
+.impact-num{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;
+  color:var(--gold2);line-height:1;display:block;}
+.impact-desc{font-size:12px;color:rgba(245,240,232,0.45);margin-top:8px;line-height:1.5;}
+
+/* SKILLS */
+.skills-section{background:var(--cream2);}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.skill-group{background:var(--white);padding:32px;border-top:3px solid transparent;transition:border-color 0.2s;}
+.skill-group:hover{border-color:var(--gold);}
+.skill-group-title{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);
+  letter-spacing:0.14em;text-transform:uppercase;margin-bottom:20px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.skill-tag{font-size:12px;font-weight:500;background:var(--cream2);color:var(--text);
+  padding:5px 11px;border-radius:2px;border:1px solid var(--cream2);transition:all 0.15s;}
+.skill-tag:hover{background:var(--navy);color:var(--cream);border-color:var(--navy);}
+.skill-tag.highlight{background:var(--navy);color:var(--cream);}
+.skill-tag.sage{background:rgba(74,124,107,0.1);color:var(--sage);border-color:rgba(74,124,107,0.2);}
+
+/* PROJECTS */
+.projects-section{background:var(--white);}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.project-card{padding:44px;background:var(--cream);border-top:3px solid transparent;
+  transition:all 0.2s;position:relative;overflow:hidden;}
+.project-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.project-card:hover{background:var(--cream2);}
+.project-card:hover::after{transform:scaleX(1);}
+.project-card.featured{grid-column:1/-1;background:var(--navy);color:var(--cream);}
+.project-card.featured:hover{background:var(--navy2);}
+.project-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);
+  letter-spacing:0.1em;margin-bottom:16px;}
+.project-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;
+  line-height:1.2;margin-bottom:12px;}
+.project-card.featured .project-title{font-size:34px;color:var(--cream);}
+.project-org{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:16px;}
+.project-card.featured .project-org{color:rgba(245,240,232,0.4);}
+.project-desc{font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:20px;}
+.project-card.featured .project-desc{color:rgba(245,240,232,0.65);}
+.project-impact{font-size:13px;font-weight:500;color:var(--sage);padding:8px 12px;
+  background:rgba(74,124,107,0.08);border-left:2px solid var(--sage);
+  border-radius:0 2px 2px 0;margin-bottom:20px;}
+.project-card.featured .project-impact{background:rgba(74,124,107,0.15);color:var(--sage2);}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.ptag{font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;border-radius:2px;
+  background:rgba(184,150,90,0.1);color:var(--gold);border:1px solid rgba(184,150,90,0.2);}
+.project-card.featured .ptag{background:rgba(184,150,90,0.1);color:var(--gold2);}
+
+/* EXPERIENCE */
+.experience-section{background:var(--cream2);}
+.timeline{position:relative;padding-left:32px;}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;
+  width:1px;background:var(--border);}
+.timeline-item{position:relative;padding:0 0 56px 32px;}
+.timeline-item:last-child{padding-bottom:0;}
+.timeline-dot{position:absolute;left:-5px;top:8px;width:10px;height:10px;
+  border-radius:50%;background:var(--gold);border:2px solid var(--cream2);}
+.timeline-period{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);
+  letter-spacing:0.1em;margin-bottom:8px;}
+.timeline-role{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;
+  color:var(--navy);margin-bottom:4px;line-height:1.2;}
+.timeline-org{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:16px;}
+.timeline-bullets{list-style:none;margin-bottom:16px;}
+.timeline-bullets li{font-size:13px;line-height:1.65;color:var(--muted);
+  padding:4px 0 4px 16px;position:relative;}
+.timeline-bullets li::before{content:'-';position:absolute;left:0;color:var(--gold);
+  font-size:11px;top:6px;}
+.timeline-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{font-family:'DM Mono',monospace;font-size:10px;color:var(--navy);
+  background:rgba(12,31,53,0.07);padding:3px 9px;border-radius:2px;letter-spacing:0.05em;}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:0;}
+.edu-card{background:var(--white);padding:32px;}
+.edu-degree{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;
+  color:var(--navy);margin-bottom:6px;line-height:1.2;}
+.edu-field{font-size:13px;color:var(--sage);font-weight:500;margin-bottom:12px;}
+.edu-school{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.06em;}
+
+/* CONTACT */
+.contact-section{background:var(--navy);padding:100px 48px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.contact-title{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;
+  color:var(--cream);line-height:1.1;margin-bottom:20px;}
+.contact-title em{font-style:italic;color:var(--gold2);}
+.contact-sub{font-size:16px;color:rgba(245,240,232,0.55);line-height:1.7;}
+.contact-links{display:flex;flex-direction:column;gap:16px;}
+.contact-link{display:flex;align-items:center;gap:16px;padding:20px 24px;
+  border:1px solid rgba(184,150,90,0.15);border-radius:4px;text-decoration:none;
+  color:var(--cream);transition:all 0.2s;}
+.contact-link:hover{background:rgba(184,150,90,0.07);border-color:rgba(184,150,90,0.4);}
+.contact-link-icon{width:40px;height:40px;border-radius:50%;background:rgba(184,150,90,0.1);
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.contact-link-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px;}
+.contact-link-value{font-size:14px;color:rgba(245,240,232,0.8);}
+footer{background:var(--navy);border-top:1px solid rgba(184,150,90,0.1);padding:24px 48px;
+  display:flex;justify-content:space-between;align-items:center;}
+footer p{font-family:'DM Mono',monospace;font-size:10px;color:rgba(245,240,232,0.25);letter-spacing:0.08em;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-content>*{animation:fadeUp 0.7s ease both;}
+.hero-eyebrow{animation-delay:0.1s;}.hero h1{animation-delay:0.2s;}
+.hero-credentials{animation-delay:0.3s;}.hero-pitch{animation-delay:0.4s;}
+.hero-cta{animation-delay:0.5s;}.hero-stats{animation-delay:0.6s;}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:900px){
+  nav{padding:0 24px;}.nav-links{display:none;}
+  .hero,.contact-section,section{padding:80px 24px;}
+  .hero h1{font-size:48px;}
+  .skills-grid,.projects-grid,.edu-grid{grid-template-columns:1fr;}
+  .projects-grid .project-card.featured{grid-column:1;}
+  .impact-bar{grid-template-columns:1fr 1fr;}
+  .contact-section{grid-template-columns:1fr;gap:40px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Pranav <span>S.</span></div>
+  <ul class="nav-links">
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">ESG Data Science · Climate Analytics · AI Systems</div>
+    <h1>Pranav<br>Subramaniyam<br><em>PhD, MBA</em></h1>
+    <div class="hero-credentials">
+      <span class="cred">PhD Statistical Physics</span>
+      <span class="cred">MBA Data Science & Sustainability</span>
+      <span class="cred">GHG Protocol Certified</span>
+      <span class="cred">5+ Years ESG Analytics</span>
+    </div>
+    <p class="hero-pitch">I build <strong>production-grade ESG data systems</strong> - translating fragmented ESG data into audit-ready emissions inventoriesand Python LCA pipelines to AI-powered sustainability dashboards. My work has driven a <strong>26% emissions reduction</strong> across 29 global facilities, a <strong>75% faster reporting cycle</strong>, and a CDP A-rating for Scope 1 &amp; 2 disclosure at The Economist Group.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">26%</div>
+        <div class="stat-label">Emissions reduction<br>during tenure</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">75%</div>
+        <div class="stat-label">Faster reporting<br>365 → 90 days</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">£120k</div>
+        <div class="stat-label">Revenue enablement<br>via automation</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">29</div>
+        <div class="stat-label">Global facilities<br>covered</div>
+      </div></div>
+  </div>
+</section>
+
+<div class="impact-bar" id="impact">
+  <div class="impact-item">
+    <span class="impact-num">CDP A</span>
+    <div class="impact-desc">Scope 1 & 2 rating<br>climate disclosure</div>
+  </div>
+  <div class="impact-item">
+    <span class="impact-num">38%</span>
+    <div class="impact-desc">Spend-based → activity-based<br>methodology migration</div>
+  </div>
+  <div class="impact-item">
+    <span class="impact-num">~100</span>
+    <div class="impact-desc">Suppliers integrated<br>into ESG warehouse</div>
+  </div>
+  <div class="impact-item">
+    <span class="impact-num">2024</span>
+    <div class="impact-desc">Published in The Economist<br>Sustainability Report</div>
+  </div></div>
+
+<section class="skills-section" id="skills">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">Technical <em>Expertise</em></div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Data Engineering & Cloud</div>
+      <div class="skill-tags">
+          <span class="skill-tag highlight">Snowflake</span>
+          <span class="skill-tag highlight">Python</span>
+          <span class="skill-tag">ETL Pipelines</span>
+          <span class="skill-tag">ELT Architecture</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">pandas</span>
+          <span class="skill-tag">numpy</span>
+          <span class="skill-tag">JSON / API</span>
+          <span class="skill-tag">argparse</span>
+          <span class="skill-tag">glob / os</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">ESG & Climate Analytics</div>
+      <div class="skill-tags">
+          <span class="skill-tag sage">GHG Protocol (S1-S3)</span>
+          <span class="skill-tag sage">Cradle-to-Gate LCA</span>
+          <span class="skill-tag sage">Emission Factors</span>
+          <span class="skill-tag sage">Spend-Based Methodology</span>
+          <span class="skill-tag sage">Activity-Based Accounting</span>
+          <span class="skill-tag sage">Climate Risk (TCFD)</span>
+          <span class="skill-tag sage">CDP · GRI · CSRD</span>
+          <span class="skill-tag sage">SBTi Frameworks</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">AI & Visualisation</div>
+      <div class="skill-tags">
+          <span class="skill-tag highlight">Gemini LLM API</span>
+          <span class="skill-tag highlight">Prompt Engineering</span>
+          <span class="skill-tag">RAG Architecture</span>
+          <span class="skill-tag">Plotly</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">folium</span>
+          <span class="skill-tag">geopandas</span>
+          <span class="skill-tag">Power BI</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Model QC & Validation</div>
+      <div class="skill-tags">
+          <span class="skill-tag">Schema Normalisation</span>
+          <span class="skill-tag">Tiered EF Fallback</span>
+          <span class="skill-tag">Regex Validation</span>
+          <span class="skill-tag">Reference Data QC</span>
+          <span class="skill-tag">Sanity Checks</span>
+          <span class="skill-tag">Audit Controls</span>
+          <span class="skill-tag">Reproducibility</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Geospatial & OCR</div>
+      <div class="skill-tags">
+          <span class="skill-tag">geopy / Nominatim</span>
+          <span class="skill-tag">Geodesic Distance</span>
+          <span class="skill-tag">GeoJSON</span>
+          <span class="skill-tag">PyMuPDF (fitz)</span>
+          <span class="skill-tag">pytesseract</span>
+          <span class="skill-tag">ArcGIS</span>
+          <span class="skill-tag">Google Analytics</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Machine Learning</div>
+      <div class="skill-tags">
+          <span class="skill-tag">Regression Models</span>
+          <span class="skill-tag">Deep Learning</span>
+          <span class="skill-tag">Anomaly Detection</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">Time Series</span>
+          <span class="skill-tag">Pattern Recognition</span>
+      </div>
+    </div></div>
+</section>
+
+<section class="projects-section" id="projects">
+  <div class="section-label">Selected Work</div>
+  <div class="section-title">Projects &amp; <em>Impact</em></div>
+  <div class="projects-grid">
+    <div class="project-card featured reveal">
+      <div class="project-num">01 - Featured</div>
+      <div class="project-title">End-to-End ESG Data & Emissions Automation Platform</div>
+      <div class="project-org">The Economist Group · Global · Aug 2023 – Jun 2024</div>
+      <div class="project-desc">Designed and deployed a full-stack ESG data and emissions automation platform replacing fragmented manual reporting across 29 global facilities and ~100 suppliers. Built Snowflake ELT warehouse integrating energy, travel, procurement, logistics and supplier data. Developed automated GHG calculation engines with embedded QC and audit controls. Migrated 38% of emissions from spend-based to activity-based accounting.</div>
+      <div class="project-impact">↑ 75% faster reporting · 38% methodology upgrade · CDP A-rating · Published in The Economist 2024</div>
+      <div class="project-tags"><span class="ptag">Snowflake</span><span class="ptag">Python</span><span class="ptag">Scope 1–3</span><span class="ptag">ETL</span><span class="ptag">Tableau</span><span class="ptag">GHG Protocol</span><span class="ptag">Activity-Based</span></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-title">AI-Enabled ESG Analytics Interface</div>
+      <div class="project-org">The Economist Group · May 2025 – Mar 2026</div>
+      <div class="project-desc">Designed and deployed an AI-enabled ESG analytics interface integrating internal Snowflake-hosted sustainability datasets with Gemini LLM API. Business stakeholders query Scope 1–3 emissions, logistics, and supplier metrics via natural language - eliminating the need for technical SQL access. Built end-to-end including RAG architecture, prompt engineering, and stakeholder-facing UI.</div>
+      <div class="project-impact">Replaced ~£150k in annual third-party SaaS licensing costs</div>
+      <div class="project-tags"><span class="ptag">Gemini LLM</span><span class="ptag">RAG</span><span class="ptag">Prompt Engineering</span><span class="ptag">Snowflake</span><span class="ptag">Python</span></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">03</div>
+      <div class="project-title">Cradle-to-Gate LCA Pipeline for Print & Distribution</div>
+      <div class="project-org">The Economist Group · Internal Tool</div>
+      <div class="project-desc">Built a production Python LCA pipeline computing per-copy material inventory (paper GSM × dimensions × pages), multi-leg transport emissions across global shipping routes, and geospatial validation via geodesic distance. Five-layer QC system embedded throughout - from header detection to output sanity checks. Results published in The Economist Sustainability Report 2024.</div>
+      <div class="project-impact">Published · Scope 3 Cat 4 · Full model QC layer</div>
+      <div class="project-tags"><span class="ptag">Python</span><span class="ptag">LCA</span><span class="ptag">geopy</span><span class="ptag">folium</span><span class="ptag">Model QC</span><span class="ptag">Scope 3</span></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">04</div>
+      <div class="project-title">Climate Risk Screening & Supplier Environmental Risk Assessment</div>
+      <div class="project-org">The Economist Group · Apr 2024 – Present</div>
+      <div class="project-desc">Conducted environmental and climate risk screening of print facilities, production sites, and key suppliers across Europe, North America, and Asia. Assessed transition risks (carbon pricing, energy mix) and physical risks (extreme weather, water stress). Mapped exposure against Scope 3 Cat 1 & 4. Contributed TCFD-aligned narrative sections to ESG disclosures.</div>
+      <div class="project-impact">TCFD-aligned · Scope 3 Cat 1 & 4 concentration risk mapped</div>
+      <div class="project-tags"><span class="ptag">TCFD</span><span class="ptag">Climate Risk</span><span class="ptag">Scope 3</span><span class="ptag">ESG Governance</span><span class="ptag">Supplier Risk</span></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">05</div>
+      <div class="project-title">River Data Monitoring & ML Framework</div>
+      <div class="project-org">LaFarge · Nov 2022 – Apr 2023</div>
+      <div class="project-desc">Created a river monitoring data profiling framework improving data accuracy by 63%. Applied regression and deep learning algorithms to predict alkalinity parameters with 93% accuracy. Built interactive Python outlier detection tools and GIS visualisations. Used Power BI/Tableau and SQL for client reporting.</div>
+      <div class="project-impact">63% accuracy improvement · 93% alkalinity prediction accuracy</div>
+      <div class="project-tags"><span class="ptag">Machine Learning</span><span class="ptag">Python</span><span class="ptag">ArcGIS</span><span class="ptag">SQL</span><span class="ptag">Regression</span><span class="ptag">Power BI</span></div>
+    </div></div>
+</section>
+
+<section class="experience-section" id="experience">
+  <div class="section-label">Career</div>
+  <div class="section-title">Professional <em>Experience</em></div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">May 2023 – Present · The Economist Group</div>
+      <div class="timeline-role">Lead Sustainability – Global Operations</div>
+      <div class="timeline-org">The Economist Group · Delhi, India (Global)</div>
+      <ul class="timeline-bullets"><li>Led ESG data collection, validation, and reporting across 29 global facilities and ~100 suppliers - managing multi-stakeholder communication and monthly cadence</li>
+<li>Migrated 38% of emissions from spend-based to activity-based accounting (business travel and top PG&S suppliers) - materially improving inventory accuracy and decision usefulness</li>
+<li>Reduced ESG reporting cycle time by 75% (365 → 90 days) through end-to-end automation of data ingestion, validation, and emissions calculations</li>
+<li>Strengthened emissions transparency and prioritisation mechanisms that supported a 26% reduction in company emissions during tenure</li>
+<li>Architected a Snowflake ELT data warehouse integrating ESG, logistics, procurement, travel, and financial datasets into raw → staging → curated layers - single source of truth for emissions and operational KPIs</li>
+<li>Designed and optimised SQL transformation models within Snowflake: emissions calculations, unit standardisation, reconciliation logic, duplicate detection, and row-level QA - enabling audit-ready reporting</li>
+<li>Built Tableau dashboards connected to curated Snowflake models, used in SteerCo forums to monitor emissions intensity, print-to-digital transition, cost per copy, and logistics performance</li>
+<li>Designed and deployed an AI-enabled ESG analytics interface integrating internal sustainability datasets with LLM APIs - replaced third-party SaaS reporting tools, avoiding ~£100k in annual licensing costs</li>
+<li>Executed cradle-to-gate LCA and PCF modelling for print and digital products, quantifying emissions per physical copy and per digital access - published in The Economist Sustainability Report 2024</li>
+<li>Built granular emissions analytics tool decomposing product carbon by lifecycle stage (raw material, production, distribution, digital infrastructure) - featured in The Economist Sustainability Report 2024 (p. 27)</li>
+<li>Supported CDP disclosure achieving an A rating for Scope 1 & 2; delivered Annual Sustainability Report aligned to GHG Protocol, GRI, TCFD, and SBTi frameworks</li>
+<li>Implemented Scope 3 reduction strategies in partnership with top PG&S suppliers - securing activity-level data from key emitters across 10 categories</li>
+<li>Led a team of 4; reinforced sustainability governance through SOPs and ESG model ownership - automation capabilities contributed to ~£120k in revenue enablement</li></ul>
+      <div class="timeline-chips"><span class="chip">Snowflake</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Tableau</span><span class="chip">GHG Protocol</span><span class="chip">Scope 1–3</span><span class="chip">LCA / PCF</span><span class="chip">Gemini LLM</span><span class="chip">TCFD</span><span class="chip">CDP</span><span class="chip">GRI</span><span class="chip">SBTi</span><span class="chip">Team of 4</span></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Nov 2022 – Apr 2023 · CarbonRun</div>
+      <div class="timeline-role">Environmental Specialist (AI)</div>
+      <div class="timeline-org">CarbonRun · Halifax, Canada</div>
+      <ul class="timeline-bullets"><li>Owned the research, design, and implementation of a GIS-enabled carbon sequestration model focused on limestone-based sequestration</li>
+<li>Translated scientific and environmental data into client-facing analytical outputs - enabling funding and project expansion decisions</li>
+<li>Delivered spatial insights on sequestration potential, supporting a 2-year commercial contract and increased client investment</li>
+<li>Collaborated with stakeholders to align methodological assumptions, uncertainty handling, and outputs with sustainability and investment use cases</li></ul>
+      <div class="timeline-chips"><span class="chip">GIS</span><span class="chip">Carbon Sequestration</span><span class="chip">Environmental Modelling</span><span class="chip">Spatial Analysis</span></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Feb 2017 - Aug 2018 · KTH Royal Institute of Technology</div>
+      <div class="timeline-role">Research Scientist</div>
+      <div class="timeline-org">KTH Royal Institute of Technology · Stockholm, Sweden</div>
+      <ul class="timeline-bullets"><li>Developed an automated detector calibration pipeline in Python using known isotopes (Cs-137) to map ADC channels to energy values, significantly reducing manual calibration time for new researchers and standardising pre-experiment workflows.</li>
+<li>Applied machine learning techniques (clustering, regression, anomaly detection) to replace manual statistical methods, extracting insights from data - achieved 31% cost reduction through improved methodologies. </li>
+<li>Communicated findings to technical and non-technical audiences to support operational decision-making.</li></ul>
+      <div class="timeline-chips"><span class="chip">Statistical Modelling</span><span class="chip">Energy Efficiency</span><span class="chip">Quantitative Analysis</span><span class="chip">Research</span></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Sep – Dec 2016 · Tata Institute of Fundamental Research</div>
+      <div class="timeline-role">Data Specialist</div>
+      <div class="timeline-org">TIFR · Mumbai, India</div>
+      <ul class="timeline-bullets"><li>Developed automated data cleaning and preprocessing pipelines for computer vision workflows; improved model performance through hyperparameter tuning</li></ul>
+      <div class="timeline-chips"><span class="chip">Python</span><span class="chip">Computer Vision</span><span class="chip">Data Pipelines</span><span class="chip">Hyperparameter Tuning</span></div>
+    </div></div>
+  <div style="margin-top:72px;">
+    <div class="section-label" style="margin-bottom:16px;">Education</div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-degree">Doctor of Philosophy</div>
+        <div class="edu-field">Statistical Physics</div>
+        <div class="edu-school">Saint Mary's University, Canada</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree">Master of Business Administration</div>
+        <div class="edu-field">Data Science & Sustainability</div>
+        <div class="edu-school">Business School</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree">Certifications & Disclosure</div>
+        <div class="edu-field">GHG Protocol · CDP A-Rating</div>
+        <div class="edu-school">Professional Development</div>
+      </div></div>
+  </div>
+</section>
+
+<div class="contact-section" id="contact">
+  <div class="contact-left">
+    <div class="section-label">Contact</div>
+    <div class="contact-title">Let's <em>Work</em><br>Together</div>
+    <p class="contact-sub">Open to senior ESG data science, climate analytics, and sustainability engineering roles. Available for consulting engagements and advisory work.</p>
+  </div>
+  <div class="contact-links">
+    <a href="mailto:pranav.subramaniam@gmail.com" class="contact-link">
+      <div class="contact-link-icon">✉</div>
+      <div>
+        <div class="contact-link-label">Email</div>
+        <div class="contact-link-value">pranav.subramaniam@gmail.com</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/pranav-s-6b400395/" target="_blank" class="contact-link">
+      <div class="contact-link-icon">in</div>
+      <div>
+        <div class="contact-link-label">LinkedIn</div>
+        <div class="contact-link-value">linkedin.com/in/pranav-s-6b400395</div>
+      </div>
+    </a>
+    <div class="contact-link" style="cursor:default;">
+      <div class="contact-link-icon">◎</div>
+      <div>
+        <div class="contact-link-label">Expertise</div>
+        <div class="contact-link-value">ESG Analytics · Climate Data · AI Systems · LCA</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Pranav Subramaniyam PhD, MBA · ESG Data Science Leader</p>
+  <p>Built using python · Gurugram, India</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, {threshold:0.1, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 100) current = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#'+current ? 'var(--gold2)' : '';
+  });
+});
+</script>
+</body>
+</html>
